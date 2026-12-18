@@ -3,20 +3,20 @@ import { buildRoom, SPOTS, HUB, ROOM } from './room.js';
 import { Character } from './character.js';
 
 // ---- Character config (swap the model here) --------------------------------------------
-// CesiumMan (CC BY 4.0, Cesium) is a small rigged, skinned, animated human used as the
-// Phase 1 placeholder. See THIRD_PARTY_NOTICES.md. Bone names below are for this rig.
+// Roommate.glb: MakeHuman/MPFB character (CC0) from the TalkingHead project, optimised for
+// mobile. See THIRD_PARTY_NOTICES.md.
 export const CHARACTER = {
-  url: '../characters/CesiumMan.glb',
-  height: 1.75,
+  url: '../characters/Roommate.glb',
+  height: 1.7,
   walkSpeed: 1.0,
-  clipSpeed: 1.2,
   facingOffset: 0,
-  outfit: { shoes: '#23252b', legs: '#3d4f6b', shirt: '#b8574a', skin: '#d9a47e', hair: '#2b2018' },
-  bones: {
-    torso: ['Skeleton_torso_joint_1', 'Skeleton_torso_joint_2'],
-    neck: ['Skeleton_neck_joint_1'],
-    armL: 'Skeleton_arm_joint_L__4_',
-    armR: 'Skeleton_arm_joint_R',
+  armDown: -0.6,
+  // Bone names of the rig (Mixamo-style names without prefix, as produced by MakeHuman/MPFB).
+  rig: {
+    hips: 'Hips', spine: ['Spine', 'Spine1', 'Spine2'], neck: 'Neck', head: 'Head',
+    armL: 'LeftArm', armR: 'RightArm', foreArmL: 'LeftForeArm', foreArmR: 'RightForeArm',
+    thighL: 'LeftUpLeg', thighR: 'RightUpLeg', kneeL: 'LeftLeg', kneeR: 'RightLeg',
+    footL: 'LeftFoot', footR: 'RightFoot',
   },
 };
 
@@ -57,6 +57,7 @@ function layoutCamera() {
   camera.updateProjectionMatrix();
 }
 function placeCamera() {
+  if (window.Room && window.Room.focus) { const f = window.Room.focus; camera.position.set(f.px, f.py, f.pz); camera.lookAt(f.tx, f.ty, f.tz); return; }
   const d = camera.userData.dist;
   const dir = BASE_DIR.clone()
     .applyAxisAngle(new THREE.Vector3(0, 1, 0), view.yaw)
@@ -99,6 +100,7 @@ function goTo(name) {
 }
 let idleTimer = 3;
 function demoTick(dt) {
+  if (window.Room && window.Room.demo === false) return;
   if (character.state !== 'idle') return;
   idleTimer -= dt;
   if (idleTimer <= 0) {

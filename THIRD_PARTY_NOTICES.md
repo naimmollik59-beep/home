@@ -1,11 +1,11 @@
 # Third-party notices
 
-## CesiumMan character model
-`app/src/main/assets/characters/CesiumMan.glb`
-(c) 2017 Cesium, licensed under Creative Commons Attribution 4.0 International
-(https://creativecommons.org/licenses/by/4.0/). Source: KhronosGroup/glTF-Sample-Assets.
-Modified at runtime only: the app re-colours the mesh by body region (no texture is used).
-This is a Phase 1 placeholder; the loader is designed so a better rigged model can replace it.
+## Character model (Roommate.glb)
+`app/src/main/assets/characters/Roommate.glb` is the `avatars/mpfb.glb` example avatar from
+https://github.com/met4citizen/TalkingHead, where its author states it was created with Blender and the
+MPFB (MakeHuman) extension and is licensed CC0 (public domain).
+Changes made for this app: 1024px WebP textures, a reduced set of face morph targets, quantised geometry
+(about 9 MB instead of 37 MB). No Mixamo or other restricted animation files are used; all motion is procedural.
 
 ## three.js
 `app/src/main/assets/room/vendor/` (three.module.min.js r170, GLTFLoader, BufferGeometryUtils)

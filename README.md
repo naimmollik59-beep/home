@@ -3,8 +3,8 @@
 An Android launcher where a virtual human lives in a small 3D room on your home screen.
 
 **Status: Phase 1 (visual prototype).** Implemented: Gradle Android project, HOME-intent launcher activity,
-Three.js room in a WebView (furniture, lighting, day/night window), rigged character with its real walk
-animation plus procedural idle, drag-to-orbit camera, 30 fps cap, render pause when the launcher is hidden,
+Three.js room in a WebView (furniture, lighting, day/night window), realistic MakeHuman character (CC0) with procedural walk/idle
+animation and blinking, drag-to-orbit camera, 30 fps cap, render pause when the launcher is hidden,
 validated JS<->Kotlin bridge, compact native clock.
 
 ## Build the APK (no Android Studio needed)
