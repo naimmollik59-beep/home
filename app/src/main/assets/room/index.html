@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Roommate</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14121a; overflow: hidden; touch-action: none; }
+  #c { display: block; width: 100vw; height: 100vh; }
+  #msg { position: fixed; left: 0; right: 0; bottom: 12px; text-align: center; font: 12px sans-serif; color: #fff9; pointer-events: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="msg"></div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
